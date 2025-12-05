@@ -1,0 +1,37 @@
+create calendar --name Work --timezone America/New_York
+create calendar --name Travel --timezone Europe/London
+create calendar --name School --timezone Asia/Kolkata
+use calendar --name Work
+use calendar --name Travel
+use calendar --name School
+edit calendar --name Work --property name Work2025
+edit calendar --name Work2025 --property timezone America/Chicago
+create event "Meeting" from 2025-03-10T10:00 to 2025-03-10T11:00
+create event "Holiday" on 2025-03-15
+create event "Conference" on 2025-08-01
+create event "Daily Standup" from 2025-03-11T09:00 to 2025-03-11T09:30 repeats MTWRF for 5 times
+create event "Weekly Sync" from 2025-03-12T14:00 to 2025-03-12T15:00 repeats W until 2025-04-30
+create event "Weekend Yoga" on 2025-03-08 repeats SU for 4 times
+create event "Sprint Planning" on 2025-03-01 repeats MTWRF until 2025-03-20
+print events on 2025-03-10
+print events on 2025-03-15
+print events from 2025-03-10T00:00 to 2025-03-20T23:59
+print events from 2025-04-01T00:00 to 2025-04-30T23:59
+show status on 2025-03-10T10:30
+show status on 2025-03-15T14:00
+show status on 2025-03-11T09:10
+edit event subject "Meeting" from 2025-03-10T10:00 to 2025-03-10T11:00 with "Updated Meeting"
+edit event location "Meeting" from 2025-03-10T10:00 to 2025-03-10T11:00 with "Room 202"
+edit event description "Holiday" on 2025-03-15 with "National Holiday"
+edit events subject "Daily Standup" from 2025-03-13T09:00 with "Team Standup"
+edit events location "Daily Standup" from 2025-03-13T09:00 with "Online"
+edit series subject "Weekly Sync" from 2025-03-12T14:00 with "Weekly Planning"
+edit series location "Weekend Yoga" from 2025-03-08 with "Gym"
+edit series description "Sprint Planning" from 2025-03-01 with "Scrum Sprint Prep"
+copy event "Meeting" on 2025-03-10T10:00 --target Travel to 2025-04-01T09:00
+copy events on 2025-03-10 --target School to 2025-03-20
+copy events between 2025-03-10 and 2025-03-20 --target Travel to 2025-04-05
+export cal work.csv
+export cal work.ical
+export cal travel.ics
+exit

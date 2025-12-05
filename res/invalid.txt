@@ -1,0 +1,13 @@
+create calendar --name Work --timezone America/New_York
+use calendar --name Work
+create event "Meeting" from 2025-03-10T10:00 to 2025-03-10T11:00
+create event "Holiday" on 2025-03-15
+create event "Standup" from 2025-03-11T09:00 to 2025-03-11T09:30 repeats MTWRF for 5 times
+create event "Biweekly Sync" from 2025-03-12T14:00 to 2025-03-12T15:00 repeats W until 2025-04-30
+print events on 2025-03-10
+print events from 2025-03-10T00:00 to 2025-03-20T23:59
+show status on 2025-03-10T10:30
+edit event subject "Meeting" from 2025-03-10T10:00 to 2025-03-10T11:00 with "Updated Meeting"
+edit events subject "Standup" from 2025-03-13T09:00 with "Team Standup"
+edit series subject "Biweekly Sync" from 2025-03-12T14:00 with "Biweekly Planning"
+exit
